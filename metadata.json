@@ -1,0 +1,6 @@
+{
+  "name": "FamilyGuard",
+  "description": "Parental control and transparent child safety platform with FamilyGuard Parent and FamilyGuard Child Android apps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

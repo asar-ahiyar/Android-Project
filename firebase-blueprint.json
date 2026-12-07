@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated parent user profile linked by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "description": "Google email address" },
+        "displayName": { "type": "string", "description": "Parent display name" },
+        "photoUrl": { "type": "string", "description": "Google profile photo URL" },
+        "role": { "type": "string", "enum": ["parent"], "description": "User role" },
+        "familyId": { "type": "string", "description": "Active family document ID" },
+        "fcmToken": { "type": "string", "description": "FCM registration token" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Family": {
+      "title": "Family",
+      "description": "Isolated family workspace owned by parent.",
+      "type": "object",
+      "properties": {
+        "ownerParentId": { "type": "string" },
+        "familyName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "parentUids": { "type": "array" },
+        "childIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerParentId", "familyName", "memberUids", "parentUids", "createdAt", "updatedAt"]
+    },
+    "ChildProfile": {
+      "title": "ChildProfile",
+      "description": "Managed child profile inside a family.",
+      "type": "object",
+      "properties": {
+        "familyId": { "type": "string" },
+        "parentId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "displayName": { "type": "string" },
+        "ageGroup": { "type": "string", "enum": ["CHILD", "PRETEEN", "TEEN"] },
+        "dailyScreenLimitMinutes": { "type": "integer" },
+        "bedtimeStartHour": { "type": "integer" },
+        "bedtimeEndHour": { "type": "integer" },
+        "totalScreenTimeMinutes": { "type": "integer" },
+        "lastActiveApp": { "type": "string" },
+        "safetyStatus": { "type": "string", "enum": ["SAFE", "LIMIT_NEAR", "GEOFENCE_ALERT", "PAUSED"] },
+        "locationSharingEnabled": { "type": "boolean" },
+        "usageAccessGranted": { "type": "boolean" },
+        "enrollmentVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["familyId", "parentId", "memberUids", "displayName", "ageGroup", "dailyScreenLimitMinutes", "safetyStatus", "createdAt", "updatedAt"]
+    },
+    "ChildDevice": {
+      "title": "ChildDevice",
+      "description": "Enrolled Android device linked to a child profile.",
+      "type": "object",
+      "properties": {
+        "familyId": { "type": "string" },
+        "childId": { "type": "string" },
+        "parentId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "deviceName": { "type": "string" },
+        "deviceModel": { "type": "string" },
+        "osVersion": { "type": "string" },
+        "appType": { "type": "string", "enum": ["CHILD", "PARENT"] },
+        "enrollmentStatus": { "type": "string", "enum": ["PENDING", "PAIRED", "REVOKED"] },
+        "batteryLevel": { "type": "integer" },
+        "fcmToken": { "type": "string" },
+        "lastSyncAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["familyId", "childId", "parentId", "memberUids", "deviceName", "appType", "enrollmentStatus", "createdAt", "updatedAt"]
+    },
+    "ActivityReport": {
+      "title": "ActivityReport",
+      "description": "Transparent screen-time and app usage metrics per day/week.",
+      "type": "object",
+      "properties": {
+        "familyId": { "type": "string" },
+        "childId": { "type": "string" },
+        "parentId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "dateKey": { "type": "string" },
+        "packageName": { "type": "string" },
+        "appName": { "type": "string" },
+        "category": { "type": "string", "enum": ["EDUCATION", "VIDEO", "GAMES", "SOCIAL", "UTILITY", "OTHER"] },
+        "durationMinutes": { "type": "integer" },
+        "launchCount": { "type": "integer" },
+        "periodType": { "type": "string", "enum": ["DAILY", "WEEKLY", "MONTHLY"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["familyId", "childId", "parentId", "memberUids", "dateKey", "packageName", "appName", "category", "durationMinutes", "periodType", "createdAt", "updatedAt"]
+    },
+    "LocationUpdate": {
+      "title": "LocationUpdate",
+      "description": "Child location sharing and geofence state.",
+      "type": "object",
+      "properties": {
+        "familyId": { "type": "string" },
+        "childId": { "type": "string" },
+        "parentId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "accuracyMeters": { "type": "number" },
+        "addressLabel": { "type": "string" },
+        "geofenceName": { "type": "string" },
+        "geofenceStatus": { "type": "string", "enum": ["INSIDE", "OUTSIDE", "UNKNOWN"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["familyId", "childId", "parentId", "memberUids", "latitude", "longitude", "geofenceStatus", "createdAt", "updatedAt"]
+    },
+    "SafetyAlert": {
+      "title": "SafetyAlert",
+      "description": "Transparent safety, screen-time, and geofence alerts.",
+      "type": "object",
+      "properties": {
+        "familyId": { "type": "string" },
+        "childId": { "type": "string" },
+        "parentId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "alertType": { "type": "string", "enum": ["GEOFENCE_EXIT", "GEOFENCE_ENTER", "SCREEN_LIMIT", "APP_BLOCKED", "DEVICE_PAIRED", "GALLERY_SHARED"] },
+        "severity": { "type": "string", "enum": ["INFO", "WARNING", "HIGH"] },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "acknowledged": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["familyId", "childId", "parentId", "memberUids", "alertType", "severity", "title", "message", "acknowledged", "createdAt", "updatedAt"]
+    },
+    "AppRule": {
+      "title": "AppRule",
+      "description": "Supported app restriction, schedule, or geofence zone rule.",
+      "type": "object",
+      "properties": {
+        "familyId": { "type": "string" },
+        "childId": { "type": "string" },
+        "parentId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "packageName": { "type": "string" },
+        "appName": { "type": "string" },
+        "ruleType": { "type": "string", "enum": ["APP_LIMIT", "APP_BLOCK", "GEOFENCE_ZONE", "BEDTIME"] },
+        "blocked": { "type": "boolean" },
+        "dailyLimitMinutes": { "type": "integer" },
+        "geofenceName": { "type": "string" },
+        "geofenceLat": { "type": "number" },
+        "geofenceLng": { "type": "number" },
+        "geofenceRadiusMeters": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["familyId", "childId", "parentId", "memberUids", "ruleType", "blocked", "active", "createdAt", "updatedAt"]
+    },
+    "SharedMedia": {
+      "title": "SharedMedia",
+      "description": "Child-initiated photo/media shared transparently with family.",
+      "type": "object",
+      "properties": {
+        "familyId": { "type": "string" },
+        "childId": { "type": "string" },
+        "parentId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "uploaderUid": { "type": "string" },
+        "title": { "type": "string" },
+        "caption": { "type": "string" },
+        "storagePath": { "type": "string" },
+        "downloadUrl": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "bytesSize": { "type": "integer" },
+        "approvedByChild": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["familyId", "childId", "parentId", "memberUids", "uploaderUid", "title", "storagePath", "approvedByChild", "createdAt", "updatedAt"]
+    },
+    "EnrollmentToken": {
+      "title": "EnrollmentToken",
+      "description": "Short-lived cryptographic QR enrollment token for pairing a child device.",
+      "type": "object",
+      "properties": {
+        "familyId": { "type": "string" },
+        "parentId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "childId": { "type": "string" },
+        "childName": { "type": "string" },
+        "tokenCode": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "REDEEMED", "EXPIRED", "REVOKED"] },
+        "expiresAtEpochMs": { "type": "integer" },
+        "redeemedDeviceId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["familyId", "parentId", "memberUids", "childId", "childName", "tokenCode", "status", "expiresAtEpochMs", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Parent user profiles keyed by Firebase Auth UID."
+    },
+    "/families/{familyId}": {
+      "schema": { "$ref": "#/entities/Family" },
+      "description": "Family root documents isolating parent and child memberships."
+    },
+    "/children/{childId}": {
+      "schema": { "$ref": "#/entities/ChildProfile" },
+      "description": "Child profiles scoped to family and parent."
+    },
+    "/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/ChildDevice" },
+      "description": "Enrolled parent and child devices."
+    },
+    "/activity/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityReport" },
+      "description": "Screen-time and app usage telemetry."
+    },
+    "/locations/{locationId}": {
+      "schema": { "$ref": "#/entities/LocationUpdate" },
+      "description": "Transparent location sharing and geofence status."
+    },
+    "/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/SafetyAlert" },
+      "description": "Safety, screen-time, and geofence alerts."
+    },
+    "/rules/{ruleId}": {
+      "schema": { "$ref": "#/entities/AppRule" },
+      "description": "App restrictions, daily limits, and geofence zone definitions."
+    },
+    "/sharedMedia/{mediaId}": {
+      "schema": { "$ref": "#/entities/SharedMedia" },
+      "description": "Child-initiated shared gallery items."
+    },
+    "/enrollmentTokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/EnrollmentToken" },
+      "description": "Short-lived QR enrollment tokens."
+    }
+  }
+}

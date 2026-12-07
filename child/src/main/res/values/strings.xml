@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">FamilyGuard Child</string>
+    <string name="child_welcome_title">FamilyGuard Child</string>
+    <string name="child_welcome_subtitle">A transparent safety companion connecting your device with your family.</string>
+    <string name="transparency_promise">You can always see what is shared: daily screen time, app usage totals, location status when enabled, and photos you choose to share. Private messages, camera, and microphone are never recorded.</string>
+</resources>

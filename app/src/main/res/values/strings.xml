@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">FamilyGuard</string>
+    <string name="welcome_tagline">Transparent family safety, balanced screen time, and connected peace of mind.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="privacy_commitment">FamilyGuard uses transparent, permission-based safety controls. No covert camera, microphone, or private message access.</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_activity">Reports</string>
+    <string name="nav_rules">Controls</string>
+    <string name="nav_safety">Safety</string>
+    <string name="nav_settings">Settings</string>
+    <string name="add_child">Add Child Device</string>
+    <string name="qr_enrollment_title">QR Device Pairing</string>
+    <string name="delete_account">Delete Account &amp; Data</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="notification_channel_id">familyguard_safety_alerts</string>
+    <string name="notification_channel_name">FamilyGuard Safety Alerts</string>
+</resources>
